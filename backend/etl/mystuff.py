@@ -154,36 +154,9 @@ for k,v in CONFIG.items():
   if 'class' in v:
     myclass = v['class']
     print(f'transforming for {k}.....')
+    if k == 'liq':
+      sf_df = pd.concat([sf_df, sf_df]) 
     transformed[k] = myclass.transform(dataframes[k], sf_df) 
-
-myclass = CONFIG['tsunami']['class']
-tsu_df = myclass.transform(dataframes['tsunami'], sf_df)
-
-
-
-liqclass = CONFIG['liq']['class']
-sf_df = pd.concat([sf_df, sf_df])
-print(f'numb rows of sf_df now = {len(sf_df)}')
-liq_df = liqclass.transform(dataframes['liq'], sf_df)
-print(f'numb rows after liq.transform = {len(liq_df)}')
-print(f'liq df schema!!!')
-liq_df.info(verbose=True)
-
-#print(f'crs of tsunami = {dataframes["tsunami"].crs}')
-#print(f'crs of sf_df = {sf_df.crs}')
-#n = dataframes['tsunami']['geometry'].intersection(sf_df['geometry']).to_frame(name="geometry")
-
-#n['geometry'] = n['geometry'].to_wkb()
-
-#n['identifier'] = dataframes['tsunami']['OBJECTID']
-#n['evacuate'] = dataframes['tsunami']['Evacuate']
-#n['county'] = dataframes['tsunami']['County']
-#n['global_id'] = dataframes['tsunami']['GlobalID']
-#n['shape_length'] = dataframes['tsunami']['Shape__Length']
-#n['shape_area'] = dataframes['tsunami']['Shape__Area']
-
-#n.info(verbose=True)
-#print(f'len(n) = {len(n)}')
 
 engine = get_engine()
 
