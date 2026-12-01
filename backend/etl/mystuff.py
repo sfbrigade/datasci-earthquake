@@ -80,6 +80,13 @@ CONFIG = {
   },
   'liq': {
     'class': Liquefaction(),
+    'schema': {
+      "identifier": String(255),
+      "liq": String(255),
+      "shape_length": Double(),
+      "shape_area": Double(),
+      "geometry": Geometry(srid=4326)
+     },
     'url': "https://data.sf.gov/resource/i4t7-35u3.geojson",
   },
   'earthquake': {
@@ -214,7 +221,8 @@ def dothis(ztable, conn, keys, data_iter):
 
 with engine.begin() as connection:
   #n.to_sql(name='tsunami_zones', con=connection, method=dothis, if_exists='delete_rows')
-  tsu_df.to_sql(name='tsunami_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['tsunami']['schema'])
+  #tsu_df.to_sql(name='tsunami_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['tsunami']['schema'])
+  liq_df.to_sql(name='liquefaction_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['liq']['schema'])
 
 #with engine.connect() as connection:
 #  result = connection.execute(text("select column_name, data_type from information_schema.columns where table_name = 'tsunami_zones'"))
