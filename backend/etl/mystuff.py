@@ -153,6 +153,7 @@ transformed = {}
 for k,v in CONFIG.items():
   if 'class' in v:
     myclass = v['class']
+    print(f'transforming for {k}.....')
     transformed[k] = myclass.transform(dataframes[k], sf_df) 
 
 myclass = CONFIG['tsunami']['class']
