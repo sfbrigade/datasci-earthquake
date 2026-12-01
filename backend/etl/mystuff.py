@@ -5,16 +5,16 @@ import urllib
 import json
 import geopandas as gpd
 import pandas as pd
-from geoalchemy2.shape import from_shape, to_shape
+#from geoalchemy2.shape import from_shape, to_shape
 
 from backend.database.session import get_engine 
-from sqlalchemy import text
-from psycopg.types import TypeInfo
-from psycopg.types.shapely import register_shapely
+#from sqlalchemy import text
+#from psycopg.types import TypeInfo
+#from psycopg.types.shapely import register_shapely
 
-from sqlalchemy import table, column, insert, select
+#from sqlalchemy import table, column, insert, select
 from sqlalchemy import Table, Column, Double, Integer, String, ForeignKey
-from sqlalchemy.orm import registry
+#from sqlalchemy.orm import registry
 from geoalchemy2 import Geometry
 
 
@@ -160,39 +160,39 @@ for k,v in CONFIG.items():
 
 engine = get_engine()
 
-mapper_registry = registry()
+#mapper_registry = registry()
 
-def dothis(ztable, conn, keys, data_iter):
+#def dothis(ztable, conn, keys, data_iter):
   #mytable = table(
   #  ztable.name
   #)
-  mytable = Table(
-    ztable.name,
-    mapper_registry.metadata,
-    Column("identifier", Integer, primary_key=True),
-    Column("evacuate", String(1000)),
-    Column("county", String(1000)),
-    Column("global_id", String(1000)),
-    Column("shape_length", Double),
-    Column("shape_area", Double),
-    Column("geometry", Geometry(srid=4326))
-  )
+#  mytable = Table(
+#    ztable.name,
+#    mapper_registry.metadata,
+#    Column("identifier", Integer, primary_key=True),
+#    Column("evacuate", String(1000)),
+#    Column("county", String(1000)),
+#    Column("global_id", String(1000)),
+#    Column("shape_length", Double),
+#    Column("shape_area", Double),
+#    Column("geometry", Geometry(srid=4326))
+#  )
 
   #for i,k in enumerate(keys):
   #  print(f'{i}... = {k}')
   #  if k != 'index':
   #    mytable.append_column(column(k))
 
-  print(f'type of data_iter in dothis = {type(data_iter)}')
-  ind= 1
-  for t in data_iter:
-    values = dict(tuple(item for item in zip(keys, t) if item[0] != 'index'))
-    values['geometry'] = from_shape(values['geometry'], srid=4326)
+#  print(f'type of data_iter in dothis = {type(data_iter)}')
+#  ind= 1
+#  for t in data_iter:
+#    values = dict(tuple(item for item in zip(keys, t) if item[0] != 'index'))
+#    values['geometry'] = from_shape(values['geometry'], srid=4326)
     
-    stmt = insert(mytable).values(values)  
-    print(stmt)
-    conn.execute(stmt)
-    conn.commit()
+#    stmt = insert(mytable).values(values)  
+#    print(stmt)
+#    conn.execute(stmt)
+#    conn.commit()
 
 #mytypes = {
 #  "identifier": Integer(),
