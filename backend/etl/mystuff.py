@@ -62,6 +62,7 @@ class Liquefaction:
 CONFIG = {
   'tsunami': {
     'class': Tsunami(),
+    'tableName': 'tsunami_zones',
     'schema': {
       "identifier": Integer(),
       "evacuate": String(1000),
@@ -80,6 +81,7 @@ CONFIG = {
   },
   'liq': {
     'class': Liquefaction(),
+    'tableName': 'liquefaction_zones',
     'schema': {
       "identifier": String(255),
       "liq": String(255),
@@ -145,8 +147,18 @@ print(f'len(sf_df) = {len(sf_df)}')
 dataframes['tsunami'] = dataframes['tsunami'].to_crs(4326)
 dataframes['liq'] = dataframes['liq'].to_crs(4326)
 
+
+transformed = {}
+
+for k,v in CONFIG.items():
+  if 'class' in v:
+    myclass = v['class']
+    transformed[k] = myclass.transform(dataframes[k], sf_df) 
+
 myclass = CONFIG['tsunami']['class']
 tsu_df = myclass.transform(dataframes['tsunami'], sf_df)
+
+
 
 liqclass = CONFIG['liq']['class']
 sf_df = pd.concat([sf_df, sf_df])
@@ -220,9 +232,11 @@ def dothis(ztable, conn, keys, data_iter):
 
 
 with engine.begin() as connection:
-  #n.to_sql(name='tsunami_zones', con=connection, method=dothis, if_exists='delete_rows')
   #tsu_df.to_sql(name='tsunami_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['tsunami']['schema'])
-  liq_df.to_sql(name='liquefaction_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['liq']['schema'])
+  #liq_df.to_sql(name='liquefaction_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['liq']['schema'])
+  for key,df in transformed.items():
+    df.to_sql(name=CONFIG[key]['tableName'], con=connection, if_exists='delete_rows', dtype=CONFIG[key]['schema'])
+
 
 #with engine.connect() as connection:
 #  result = connection.execute(text("select column_name, data_type from information_schema.columns where table_name = 'tsunami_zones'"))
