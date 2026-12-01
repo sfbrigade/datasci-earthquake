@@ -40,7 +40,7 @@ class Tsunami:
 
 class Liquefaction:
   def transform(self, dataframe, sf_df):
-    newdf = dataframe['geometry'].intersection(sf_df['geometry']).to_frame(name="geometry")
+    newdf = dataframe['geometry'].intersection(sf_df['geometry'], align=False).to_frame(name="geometry")
 
     newdf['geometry'] = newdf['geometry'].to_wkb()
 
@@ -145,6 +145,7 @@ liqclass = CONFIG['liq']['class']
 sf_df = pd.concat([sf_df, sf_df])
 print(f'numb rows of sf_df now = {len(sf_df)}')
 liq_df = liqclass.transform(dataframes['liq'], sf_df)
+print(f'numb rows after liq.transform = {len(liq_df)}')
 print(f'liq df schema!!!')
 liq_df.info(verbose=True)
 
