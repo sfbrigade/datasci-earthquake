@@ -114,6 +114,9 @@ for k,v in CONFIG.items():
 
 dataframes = {}
 
+import datetime as dt
+
+s=dt.datetime.now()
 c = pycurl.Curl()
 for k,v in urls.items():
   buffer = BytesIO()
@@ -136,7 +139,8 @@ for k,v in urls.items():
   dataframes[k].info(verbose=True)
 c.close()
 
-
+e=dt.datetime.now()
+print(f'ELAPSED (extract) = {e-s}')
 for k,v in dataframes.items():
   print(f'numb rows for {k} = {len(v)}')
 
@@ -149,7 +153,7 @@ dataframes['liq'] = dataframes['liq'].to_crs(4326)
 
 
 transformed = {}
-
+s=dt.datetime.now()
 for k,v in CONFIG.items():
   if 'class' in v:
     myclass = v['class']
@@ -157,6 +161,10 @@ for k,v in CONFIG.items():
     if k == 'liq':
       sf_df = pd.concat([sf_df, sf_df]) 
     transformed[k] = myclass.transform(dataframes[k], sf_df) 
+
+
+e=dt.datetime.now()
+print(f'ELAPSED (transform) = {e-s}')
 
 engine = get_engine()
 
@@ -205,6 +213,7 @@ engine = get_engine()
 #}
 
 
+s=dt.datetime.now()
 with engine.begin() as connection:
   #tsu_df.to_sql(name='tsunami_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['tsunami']['schema'])
   #liq_df.to_sql(name='liquefaction_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['liq']['schema'])
@@ -212,7 +221,9 @@ with engine.begin() as connection:
     print(f'saving stuff to db for {key}....')
     df.to_sql(name=CONFIG[key]['tableName'], con=connection, if_exists='delete_rows', dtype=CONFIG[key]['schema'])
 
+e=dt.datetime.now()
 
+print(f'ELAPSED (load) = {e-s}')
 #with engine.connect() as connection:
 #  result = connection.execute(text("select column_name, data_type from information_schema.columns where table_name = 'tsunami_zones'"))
 #  for row in result:
