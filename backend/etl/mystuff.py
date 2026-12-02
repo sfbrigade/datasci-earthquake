@@ -116,9 +116,9 @@ dataframes = {}
 
 import datetime as dt
 
-s=dt.datetime.now()
 c = pycurl.Curl()
 for k,v in urls.items():
+  s=dt.datetime.now()
   buffer = BytesIO()
   c.setopt(c.URL, v)
   c.setopt(c.WRITEDATA, buffer)
@@ -126,6 +126,8 @@ for k,v in urls.items():
   c.perform()
   c.reset()
 
+  e=dt.datetime.now()
+  print(f'ELAPSED (extract for {k}) = {e-s}')
   #body = buffer.getvalue()
   # Body is a byte string.
   # We have to know the encoding in order to print it to a text file
@@ -139,8 +141,6 @@ for k,v in urls.items():
   dataframes[k].info(verbose=True)
 c.close()
 
-e=dt.datetime.now()
-print(f'ELAPSED (extract) = {e-s}')
 for k,v in dataframes.items():
   print(f'numb rows for {k} = {len(v)}')
 
