@@ -81,11 +81,17 @@ def main():
         liquefaction_zones = handler.fetch_data()
         e=dt.datetime.now()
         print(f'ELAPSED (fetch liq) = {e-s}')
+
+
+        s=dt.datetime.now()
         liquefaction_zones_objects, liquefaction_zones_geojson = handler.parse_data(
             liquefaction_zones
         )
-        handler.export_geojson_if_changed(liquefaction_zones_geojson)
         handler.bulk_insert_data(liquefaction_zones_objects, "identifier")
+        e=dt.datetime.now()
+        print(f'ELAPSED (parse and upload liq) = {e-s}')
+
+        handler.export_geojson_if_changed(liquefaction_zones_geojson)
     except HTTPException as e:
         print(f"Failed after retries: {e}")
 

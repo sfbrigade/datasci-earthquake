@@ -106,8 +106,13 @@ if __name__ == "__main__":
         tsunami_zones = handler.fetch_data(params)
         e=dt.datetime.now()
         print(f'ELAPSED (FETCH TSU) = {e-s}')
+
+        s=dt.datetime.now()
         tsunami_zones_objects, tsunami_zones_geojson = handler.parse_data(tsunami_zones)
-        handler.export_geojson_if_changed(tsunami_zones_geojson)
         handler.bulk_insert_data(tsunami_zones_objects, "identifier")
+        e=dt.datetime.now()
+        print(f'ELAPSED (parse and upload TSU) = {e-s}')
+
+        handler.export_geojson_if_changed(tsunami_zones_geojson)
     except HTTPException as e:
         print(f"Failed after retries: {e}")

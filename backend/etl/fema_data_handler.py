@@ -169,11 +169,17 @@ def main():
         earthquake_risk_data = handler.fetch_data(params)
         e=dt.datetime.now()
         print(f'ELAPSED (FETCH EARTHQUAKE) = {e-s}')
+
+
+        s=dt.datetime.now()
         earthquake_risk_objects, earthquake_risk_geojson = handler.parse_data(
             earthquake_risk_data
         )
-        handler.export_geojson_if_changed(earthquake_risk_geojson)
         handler.bulk_insert_data(earthquake_risk_objects, "tract_fips")
+        e=dt.datetime.now()
+        print(f'ELAPSED (parse and upload EARTHQUAKE) = {e-s}')
+
+        handler.export_geojson_if_changed(earthquake_risk_geojson)
     except Exception as e:
         print(f"Failed to load FEMA earthquake risk data: {e}")
         raise
