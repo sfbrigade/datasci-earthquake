@@ -76,7 +76,11 @@ def main():
     """ """
     handler = _LiquefactionDataHandler(_LIQUEFACTION_URL, LiquefactionZone)
     try:
+        import datetime as dt
+        s=dt.datetime.now()
         liquefaction_zones = handler.fetch_data()
+        e=dt.datetime.now()
+        print(f'ELAPSED (fetch liq) = {e-s}')
         liquefaction_zones_objects, liquefaction_zones_geojson = handler.parse_data(
             liquefaction_zones
         )

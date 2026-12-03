@@ -95,13 +95,17 @@ class TsunamiDataHandler(DataHandler):
 
 if __name__ == "__main__":
     handler = TsunamiDataHandler(TSUNAMI_URL, TsunamiZone)
+    import datetime as dt
     try:
         params = {
             "where": "County='San Francisco' AND Evacuate='Yes, Tsunami Hazard Area'",
             "outFields": "*",
             "f": "json",
         }
+        s=dt.datetime.now()
         tsunami_zones = handler.fetch_data(params)
+        e=dt.datetime.now()
+        print(f'ELAPSED (FETCH TSU) = {e-s}')
         tsunami_zones_objects, tsunami_zones_geojson = handler.parse_data(tsunami_zones)
         handler.export_geojson_if_changed(tsunami_zones_geojson)
         handler.bulk_insert_data(tsunami_zones_objects, "identifier")

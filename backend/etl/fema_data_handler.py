@@ -164,7 +164,11 @@ def main():
         "f": "geojson",
     }
     try:
+        import datetime as dt
+        s=dt.datetime.now()
         earthquake_risk_data = handler.fetch_data(params)
+        e=dt.datetime.now()
+        print(f'ELAPSED (FETCH EARTHQUAKE) = {e-s}')
         earthquake_risk_objects, earthquake_risk_geojson = handler.parse_data(
             earthquake_risk_data
         )
