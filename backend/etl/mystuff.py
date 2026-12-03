@@ -205,7 +205,7 @@ with engine.begin() as connection:
     s=dt.datetime.now()
     df.to_sql(name=CONFIG[key]['tableName'], con=connection, if_exists='delete_rows', dtype=CONFIG[key]['schema'])
     e=dt.datetime.now()
-    print(f'ELAPSED (load for {k}) = {e-s}')
+    print(f'ELAPSED (load for {key}) = {e-s}')
 
 #with engine.connect() as connection:
 #  result = connection.execute(text("select column_name, data_type from information_schema.columns where table_name = 'tsunami_zones'"))
