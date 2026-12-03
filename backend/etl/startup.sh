@@ -35,7 +35,7 @@ if [[ $INIT_DB_EXIT_CODE -ne 0 ]]; then
 fi
 
 # Check which tables need ETL
-ETL_TABLES=("liquefaction_zones" "earthquake_risk")
+ETL_TABLES=("earthquake_risk")
 # run ETL only for required tables
 for tbl in $ETL_TABLES; do
   case "$tbl" in
