@@ -126,8 +126,6 @@ for k,v in urls.items():
   c.perform()
   c.reset()
 
-  e=dt.datetime.now()
-  print(f'ELAPSED (extract for {k}) = {e-s}')
   #body = buffer.getvalue()
   # Body is a byte string.
   # We have to know the encoding in order to print it to a text file
@@ -137,8 +135,8 @@ for k,v in urls.items():
   #myjson = json.loads(resp)
   buffer.seek(0)
   dataframes[k] = gpd.read_file(buffer)
-  print(f'dataframe schema for {k}....')
-  dataframes[k].info(verbose=True)
+  e=dt.datetime.now()
+  print(f'ELAPSED (extract for {k}) = {e-s}')
 c.close()
 
 for k,v in dataframes.items():
@@ -146,25 +144,23 @@ for k,v in dataframes.items():
 
 sf_df = gpd.read_file('/backend/etl/data/sf_boundary.geojson')
 print(f'len(sf_df) = {len(sf_df)}')
-#sf_df.info(verbose=True)
 
 dataframes['tsunami'] = dataframes['tsunami'].to_crs(4326)
 dataframes['liq'] = dataframes['liq'].to_crs(4326)
 
 
 transformed = {}
-s=dt.datetime.now()
 for k,v in CONFIG.items():
   if 'class' in v:
+    s=dt.datetime.now()
     myclass = v['class']
     print(f'transforming for {k}.....')
     if k == 'liq':
       sf_df = pd.concat([sf_df, sf_df]) 
     transformed[k] = myclass.transform(dataframes[k], sf_df) 
+    e=dt.datetime.now()
+    print(f'ELAPSED (transform for {k}) = {e-s}')
 
-
-e=dt.datetime.now()
-print(f'ELAPSED (transform) = {e-s}')
 
 engine = get_engine()
 
@@ -202,28 +198,15 @@ engine = get_engine()
 #    conn.execute(stmt)
 #    conn.commit()
 
-#mytypes = {
-#  "identifier": Integer(),
-#  "evacuate": String(1000),
-#  "county": String(1000),
-#  "global_id": String(1000),
-#  "shape_length": Double(),
-#  "shape_area": Double(),
-#  "geometry": Geometry(srid=4326)
-#}
 
 
-s=dt.datetime.now()
 with engine.begin() as connection:
-  #tsu_df.to_sql(name='tsunami_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['tsunami']['schema'])
-  #liq_df.to_sql(name='liquefaction_zones', con=connection, if_exists='delete_rows', dtype=CONFIG['liq']['schema'])
   for key,df in transformed.items():
-    print(f'saving stuff to db for {key}....')
+    s=dt.datetime.now()
     df.to_sql(name=CONFIG[key]['tableName'], con=connection, if_exists='delete_rows', dtype=CONFIG[key]['schema'])
+    e=dt.datetime.now()
+    print(f'ELAPSED (load for {k}) = {e-s}')
 
-e=dt.datetime.now()
-
-print(f'ELAPSED (load) = {e-s}')
 #with engine.connect() as connection:
 #  result = connection.execute(text("select column_name, data_type from information_schema.columns where table_name = 'tsunami_zones'"))
 #  for row in result:
