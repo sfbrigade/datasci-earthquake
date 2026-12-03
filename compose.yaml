@@ -3,10 +3,7 @@
 
 services:
   db:
-    image: postgis-custom
-    build:
-      context: ./backend/database
-      dockerfile: Dockerfile
+    image: postgis/postgis:13-3.5 
     container_name: my_postgis_db
     restart: always
     env_file:
@@ -26,9 +23,7 @@ services:
       start_period: 30s
 
   db_test:
-    build:
-      context: ./backend/database
-      dockerfile: Dockerfile
+    image: postgis/postgis:13-3.5 
     container_name: my_postgis_db_test
     restart: always
     env_file:
