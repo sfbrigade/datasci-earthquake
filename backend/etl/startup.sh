@@ -24,7 +24,7 @@ run_python_script() {
         exit 1
     fi
 }
-
+SECONDS=0
 # Run init_db.py
 ETL_OUTPUT=$($VENV_PYTHON backend/database/init_db.py)
 INIT_DB_EXIT_CODE=$?
@@ -56,7 +56,7 @@ for tbl in "${ETL_TABLES[@]}"; do
       ;;
   esac
 done
-
+echo "my elapsed seconds = $SECONDS"
 echo "===== startup.sh finished ====="
 
 # Start FastAPI
