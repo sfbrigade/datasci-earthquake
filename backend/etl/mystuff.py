@@ -110,6 +110,7 @@ for k,v in CONFIG.items():
     url_params = urllib.parse.urlencode(v['params'])
     url = v['url'] + '?' + url_params
   urls[k] = url
+  print(f'the URL for {k} = {url}')
 
 
 dataframes = {}
