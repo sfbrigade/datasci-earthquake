@@ -1,5 +1,6 @@
 from backend.api.tests.test_session_config import test_engine, test_session, client
 import logging
+import pytest
 from .utils import assert_database_error_returns_500
 from datetime import datetime, timezone
 from backend.api.routers import hazard_lookup_api
@@ -234,3 +235,20 @@ def test_lookup_hazards_survives_a_failed_database_query(client, monkeypatch, ca
         assert (
             body[hazard]["check_failed"] is False
         ), f"{hazard} failed only because the session was left dirty by soft_story"
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "lon=-181&lat=37.76",
+        "lon=181&lat=37.76",
+        "lon=-122.41&lat=-91",
+        "lon=-122.41&lat=91",
+    ],
+)
+def test_lookup_hazards_rejects_out_of_range_coordinates(client, query):
+    """The endpoint declares ge/le bounds on both coordinates; FastAPI should
+    reject anything outside them before a query is ever issued."""
+    response = client.get(f"api/hazards/lookup?{query}")
+
+    assert response.status_code == 422
