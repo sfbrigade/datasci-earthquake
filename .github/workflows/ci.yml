@@ -182,11 +182,14 @@ jobs:
       - name: my check
         id: mycheck
         run: | 
-          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts)
-          echo $artifacts
           artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=mythings)
           echo $artifacts
           numbArtifacts=$(jq '.artifacts | length' <<< "$artifacts") 
+          if [ "$numbArtifacts" -ne 0 ]; then
+            myRunId=$(jq '.artifacts[0].workflow_run.id' <<< "$artifacts") 
+            echo "myRunId = $myRunId"
+            echo "myRunId=$myRunId" >> "$GITHUB_OUTPUT"
+          fi
           echo "numbArtifacts=$numbArtifacts" 
           echo "numbArtifacts=$numbArtifacts" >> "$GITHUB_OUTPUT"
         env:
