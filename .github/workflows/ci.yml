@@ -182,7 +182,7 @@ jobs:
       - name: my check
         id: mycheck
         run: | 
-          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=mybag)
+          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=cachedDockerBuild)
           echo $artifacts
           numbArtifacts=$(jq '.artifacts | length' <<< "$artifacts") 
           if [ "$numbArtifacts" -ne 0 ]; then
@@ -200,7 +200,7 @@ jobs:
         uses: actions/download-artifact@v7
         if: steps.mycheck.outputs.numbArtifacts != '0'
         with:
-          name: mybag 
+          name: cachedDockerBuild 
           run-id: ${{ steps.mycheck.outputs.myRunId }} 
           path: mydesto 
           github-token: ${{ github.token }}
@@ -241,7 +241,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: steps.mydl.outcome != 'success'
         with:
-          name: mybag 
+          name: cachedDockerBuild 
           path: myduhcache
 
 
