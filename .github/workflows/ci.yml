@@ -200,6 +200,7 @@ jobs:
         if: steps.mycheck.outputs.numbArtifacts != '0'
         with:
           name: mythings
+          run-id: ${{ steps.mycheck.outputs.myRunId }} 
           path: mydesto 
 
       - name: Display structure of downloaded files
