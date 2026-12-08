@@ -182,6 +182,8 @@ jobs:
       - name: my check
         id: mycheck
         run: | 
+          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts)
+          echo $artifacts
           artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=mythings)
           echo $artifacts
           numbArtifacts=$(jq '.artifacts | length' <<< "$artifacts") 
