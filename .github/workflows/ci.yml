@@ -181,6 +181,8 @@ jobs:
 
       - name: my check
         run: gh api repos/${{ job.workflow_repository }}/actions/artifacts 
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: my stuff
         uses: actions/download-artifact@v8
