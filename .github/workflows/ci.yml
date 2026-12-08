@@ -217,6 +217,13 @@ jobs:
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-to=type=local,dest=myduhcache 
 
+      - name: check fo fir
+        run: ls -la 
+
+      - name: check fo 
+        run: ls -la myduhcache
+
+
       #- name: Start Services
       #  run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300
 
