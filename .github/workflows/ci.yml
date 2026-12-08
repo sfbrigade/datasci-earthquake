@@ -215,7 +215,7 @@ jobs:
 
       - name: Build Docker Containers
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
-        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-to=myduhcache 
+        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-to=type=local,dest=myduhcache 
 
       #- name: Start Services
       #  run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300
