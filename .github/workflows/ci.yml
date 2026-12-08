@@ -180,7 +180,7 @@ jobs:
           fi
 
       - name: check existence of cached docker build
-        id: mycheck
+        id: checkArtifact
         run: | 
           artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=cachedDockerBuild)
           echo $artifacts
@@ -198,15 +198,15 @@ jobs:
       - name: download cached docker build 
         id: downloadCachedDockerBuild
         uses: actions/download-artifact@v7
-        if: steps.mycheck.outputs.numbArtifacts != '0'
+        if: steps.checkArtifact.outputs.numbArtifacts != '0'
         with:
           name: cachedDockerBuild 
-          run-id: ${{ steps.mycheck.outputs.myRunId }} 
+          run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
           path: myartifact 
           github-token: ${{ github.token }}
 
       - name: Display structure of downloaded files
-        if: steps.mycheck.outputs.numbArtifacts != '0'
+        if: steps.checkArtifact.outputs.numbArtifacts != '0'
         run: |
           ls -la myartifact 
           du -sh myartifact
