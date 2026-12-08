@@ -183,6 +183,7 @@ jobs:
         id: mycheck
         run: | 
           artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=mythings)
+          echo $artifacts
           numbArtifacts=$(jq '.artifacts | length' <<< "$artifacts") 
           echo "numbArtifacts=$numbArtifacts" 
           echo "numbArtifacts=$numbArtifacts" >> "$GITHUB_OUTPUT"
