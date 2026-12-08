@@ -193,7 +193,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: my stuff
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v7
         if: steps.mycheck.outputs.numbArtifacts != '0'
         with:
           name: mythings
