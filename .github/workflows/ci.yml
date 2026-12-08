@@ -180,7 +180,7 @@ jobs:
           fi
 
       - name: my check
-        run: gh api repos/${{ job.workflow_repository }}/actions/artifacts 
+        run: gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=mythings 
         env:
           GH_TOKEN: ${{ github.token }}
 
