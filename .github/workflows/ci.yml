@@ -179,6 +179,9 @@ jobs:
             cp .env.example .env
           fi
 
+      - name: my check
+        run: gh api repos/${{ job.workflow_repository }}/actions/artifacts 
+
       - name: my stuff
         uses: actions/download-artifact@v8
         with:
