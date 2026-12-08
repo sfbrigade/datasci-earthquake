@@ -196,6 +196,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: my stuff
+        id: mydl
         uses: actions/download-artifact@v7
         if: steps.mycheck.outputs.numbArtifacts != '0'
         with:
@@ -238,6 +239,7 @@ jobs:
 
       - name: upload
         uses: actions/upload-artifact@v7
+        if: steps.mydl.outcome != 'success'
         with:
           name: mybag 
           path: myduhcache
