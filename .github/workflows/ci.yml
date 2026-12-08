@@ -180,16 +180,24 @@ jobs:
           fi
 
       - name: my check
-        run: gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=mythings 
+        id: mycheck
+        run: | 
+          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=mythings)
+          numbArtifacts=$(jq '.artifacts | length' <<< "$artifacts") 
+          echo "numbArtifacts=$numbArtifacts" 
+          echo "numbArtifacts=$numbArtifacts" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
 
       - name: my stuff
         uses: actions/download-artifact@v8
+        if: steps.mycheck.outputs.numbArtifacts != '0'
         with:
           name: mythings
           path: mydesto 
+
       - name: Display structure of downloaded files
+        if: steps.mycheck.outputs.numbArtifacts != '0'
         run: ls -la mydesto 
 
 
