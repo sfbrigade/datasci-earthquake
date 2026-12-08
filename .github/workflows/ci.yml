@@ -179,6 +179,16 @@ jobs:
             cp .env.example .env
           fi
 
+      - name: my stuff
+        uses: actions/download-artifact@v8
+        with:
+          name: mythings
+          path: mydesto 
+      - name: Display structure of downloaded files
+        run: ls -la mydesto 
+
+
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
