@@ -199,7 +199,8 @@ jobs:
         uses: actions/download-artifact@v7
         if: steps.mycheck.outputs.numbArtifacts != '0'
         with:
-          name: mythings
+          #name: mythings
+          artifact-ids: 16161406569
           run-id: ${{ steps.mycheck.outputs.myRunId }} 
           path: mydesto 
 
