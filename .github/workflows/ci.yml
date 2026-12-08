@@ -223,6 +223,10 @@ jobs:
       - name: check fo 
         run: ls -la myduhcache
 
+      - name: check fo  o
+        run: du -sh myduhcache
+
+
 
       #- name: Start Services
       #  run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300
