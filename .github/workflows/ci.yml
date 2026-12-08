@@ -198,7 +198,9 @@ jobs:
 
       - name: Display structure of downloaded files
         if: steps.mycheck.outputs.numbArtifacts != '0'
-        run: ls -la mydesto 
+        run: |
+          ls -la mydesto 
+          du -sh mydesto
 
 
 
@@ -226,15 +228,15 @@ jobs:
       - name: check fo  o
         run: du -sh myduhcache
 
+      - name: upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: mythings
+          path: myduhcache
 
 
       #- name: Start Services
       #  run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300
-
-      #- uses: actions/upload-artifact@v7
-      #  with:
-      #    name: mythings
-      #    path: path/to/artifact/ # or path/to/artifact
 
       - name: Docker Backend Logs
         if: always()
