@@ -179,7 +179,7 @@ jobs:
             cp .env.example .env
           fi
 
-      - name: my check
+      - name: check existence of cached docker build
         id: mycheck
         run: | 
           artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=cachedDockerBuild)
@@ -195,21 +195,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: my stuff
-        id: mydl
+      - name: download cached docker build 
+        id: downloadCachedDockerBuild
         uses: actions/download-artifact@v7
         if: steps.mycheck.outputs.numbArtifacts != '0'
         with:
           name: cachedDockerBuild 
           run-id: ${{ steps.mycheck.outputs.myRunId }} 
-          path: mydesto 
+          path: myartifact 
           github-token: ${{ github.token }}
 
       - name: Display structure of downloaded files
         if: steps.mycheck.outputs.numbArtifacts != '0'
         run: |
-          ls -la mydesto 
-          du -sh mydesto
+          ls -la myartifact 
+          du -sh myartifact
 
 
 
@@ -226,23 +226,20 @@ jobs:
 
       - name: Build Docker Containers
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
-        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=mydesto --set *.cache-to=type=local,dest=myduhcache 
+        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild 
 
-      - name: check fo fir
-        run: ls -la 
-
-      - name: check fo 
-        run: ls -la myduhcache
-
-      - name: check fo  o
-        run: du -sh myduhcache
+      - name: check current dir 
+        run: | 
+          ls -la 
+          ls -la cachedDockerBuild
+          du -sh cachedDockerBuild
 
       - name: upload
         uses: actions/upload-artifact@v7
-        if: steps.mydl.outcome != 'success'
+        if: steps.downloadCachedDockerBuild.outcome != 'success'
         with:
           name: cachedDockerBuild 
-          path: myduhcache
+          path: cachedDockerBuild
 
 
       #- name: Start Services
