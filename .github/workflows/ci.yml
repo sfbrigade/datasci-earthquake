@@ -179,7 +179,7 @@ jobs:
             cp .env.example .env
           fi
 
-      - name: check existence of cached docker build
+      - name: Check existence of cached Docker build
         id: checkArtifact
         run: | 
           artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=cachedDockerBuild)
@@ -195,7 +195,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: download cached docker build 
+      - name: Download cached Docker build 
         id: downloadCachedDockerBuild
         uses: actions/download-artifact@v7
         if: steps.checkArtifact.outputs.numbArtifacts != '0'
@@ -228,13 +228,13 @@ jobs:
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild 
 
-      - name: check current dir 
+      - name: Check current dir 
         run: | 
           ls -la 
           ls -la cachedDockerBuild
           du -sh cachedDockerBuild
 
-      - name: upload
+      - name: Upload Docker build
         uses: actions/upload-artifact@v7
         if: steps.downloadCachedDockerBuild.outcome != 'success'
         with:
