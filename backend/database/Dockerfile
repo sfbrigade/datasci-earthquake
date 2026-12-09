@@ -6,7 +6,7 @@
 FROM postgres:15
 
 
-RUN apt show 'postgresql-15-postgis-3*'
+#RUN apt show 'postgresql-15-postgis-3*'
 RUN apt list 'postgresql-15-postgis-3*'
 
 ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1
