@@ -195,6 +195,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+      - name: Check existence of PostGIS TAR
+        id: checkPostGisTar
+        run: | 
+          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=postgisTar)
+          echo $artifacts
+          numbPostGisTar=$(jq '.artifacts | length' <<< "$artifacts") 
+          if [ "$numbPostGisTar" -ne 0 ]; then
+            myRunIdPostGisTar=$(jq '.artifacts[0].workflow_run.id' <<< "$artifacts") 
+            echo "myRunIdPostGisTar = $myRunIdPostGisTar"
+            echo "myRunIdPostGisTar=$myRunIdPostGisTar" >> "$GITHUB_OUTPUT"
+          fi
+          echo "numbPostGisTar=$numbPostGisTar" 
+          echo "numbPostGisTar=$numbPostGisTar" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Download cached Docker build 
         id: downloadCachedDockerBuild
         uses: actions/download-artifact@v7
@@ -260,7 +276,14 @@ jobs:
       - name: save to tar 
         run: |
           docker save postgis/postgis:13-3.5 > mypostgis.tar 
-          ls -lash
+          ls -lash mypostgis.tar
+
+      - name: Upload PostGIS TAR
+        uses: actions/upload-artifact@v7
+        #if: steps.downloadCachedDockerBuild.outcome != 'success'
+        with:
+          name: postgisTar
+          path: mypostgis.tar
 
       - name: Docker Backend Logs
         if: always()
