@@ -228,6 +228,11 @@ jobs:
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
 
+      - name: save to tar 
+        run: |
+          docker save postgis/postgis:13-3.5 > mypostgis.tar 
+          ls -lash
+
       - name: lets see 
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 

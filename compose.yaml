@@ -3,11 +3,11 @@
 
 services:
   db:
-    image: postgis-custom
-    #image: postgis/postgis:13-3.5 
-    build:
-      context: ./backend/database
-      dockerfile: Dockerfile
+    #image: postgis-custom
+    image: postgis/postgis:13-3.5 
+    #build:
+      #context: ./backend/database
+      #dockerfile: Dockerfile
       #cache_to:
       #  - type=local,dest=cachedDockerBuild
       #cache_from:
@@ -31,14 +31,14 @@ services:
       start_period: 30s
 
   db_test:
-    #image: postgis/postgis:13-3.5 
-    build:
+    image: postgis/postgis:13-3.5 
+    #build:
       #cache_to:
       #  - type=local,dest=cachedDockerBuild
       #cache_from:
       #  - type=local,src=myartifact
-      context: ./backend/database
-      dockerfile: Dockerfile
+      #context: ./backend/database
+      #dockerfile: Dockerfile
     container_name: my_postgis_db_test
     restart: always
     env_file:
