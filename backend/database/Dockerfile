@@ -5,6 +5,8 @@
 # Get the official PostgreSQL 15 image from Docker Hub library.
 FROM postgres:15
 
+RUN apt install --reinstall ca-certificates
+RUN update-ca-certificates
 RUN apt install -y postgresql-common
 RUN yes | /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 RUN apt policy 
