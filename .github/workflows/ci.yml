@@ -221,6 +221,17 @@ jobs:
           path: myartifact 
           github-token: ${{ github.token }}
 
+      - name: Download PostGIS Tar
+        id: downloadPostGisTar
+        uses: actions/download-artifact@v7
+        if: steps.checkPostGisTar.outputs.numbPostGisTar != '0'
+        with:
+          name: postgisTar
+          run-id: ${{ steps.checkPostGisTar.outputs.myRunIdPostGisTar }} 
+          github-token: ${{ github.token }}
+
+
+
       - name: Display structure of downloaded files
         if: steps.checkArtifact.outputs.numbArtifacts != '0'
         run: |
