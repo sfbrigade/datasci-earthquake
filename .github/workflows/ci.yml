@@ -278,7 +278,7 @@ jobs:
 
 
       - name: Start Services
-        run: docker compose -f compose.yaml -f compose.ci.yaml --no-build up -d --wait --wait-timeout 300
+        run: docker compose -f compose.yaml -f compose.ci.yaml up --no-build -d --wait --wait-timeout 300
 
       - name: save to tar 
         if: steps.downloadPostGisTar.outcome != 'success'
