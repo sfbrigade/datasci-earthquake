@@ -234,6 +234,9 @@ jobs:
       - name: version 
         run: docker compose version 
 
+      - name: list drivers 
+        run: docker buildx ls 
+
       - name: Check current dir 
         run: | 
           ls -la 
