@@ -9,7 +9,8 @@ FROM postgres:15
 #RUN apt show 'postgresql-15-postgis-3*'
 RUN apt list 'postgresql-15-postgis-3*'
 
-ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1
+#ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1
+ARG POSTGIS_VERSION=3.7.0+dfsg-2.pgdg24.04+1
 
 # Install PostGIS and its PostgreSQL 15 integration.
 # (spatial db extension for geographic queries)
