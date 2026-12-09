@@ -237,6 +237,9 @@ jobs:
       - name: list drivers 
         run: docker buildx ls 
 
+      - name: info 
+        run: docker info 
+
       - name: Check current dir 
         run: | 
           ls -la 
