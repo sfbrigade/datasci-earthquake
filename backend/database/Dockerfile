@@ -5,6 +5,10 @@
 # Get the official PostgreSQL 15 image from Docker Hub library.
 FROM postgres:15
 
+
+RUN apt show 'postgresql-15-postgis-3*'
+RUN apt list 'postgresql-15-postgis-3*'
+
 ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1
 
 # Install PostGIS and its PostgreSQL 15 integration.
