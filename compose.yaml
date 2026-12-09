@@ -63,6 +63,8 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      tags:
+        - "datasci-earthquake-backend:latest"
     env_file:
       - .env
     environment:
