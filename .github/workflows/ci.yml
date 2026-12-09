@@ -228,6 +228,9 @@ jobs:
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild 
 
+      - name: lets see 
+        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
+
       - name: Check current dir 
         run: | 
           ls -la 
