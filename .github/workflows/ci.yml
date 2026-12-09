@@ -256,7 +256,9 @@ jobs:
 
       - name: Build Docker Containers
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
-        run: docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
+        run: |
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 --print
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
 
       - name: lets see 
         run: |
