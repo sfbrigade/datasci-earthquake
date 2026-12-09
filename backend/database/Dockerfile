@@ -5,8 +5,8 @@
 # Get the official PostgreSQL 15 image from Docker Hub library.
 FROM postgres:15
 
-
-#RUN apt show 'postgresql-15-postgis-3*'
+RUN apt install -y postgresql-common
+RUN yes | /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 RUN apt list 'postgresql-15-postgis-3*'
 
 #ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1
