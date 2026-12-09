@@ -231,6 +231,12 @@ jobs:
           github-token: ${{ github.token }}
 
 
+      - name: check images
+        run: |
+          docker images
+          docker load --input mypostgis.tar
+          docker images
+
 
       - name: Display structure of downloaded files
         if: steps.checkArtifact.outputs.numbArtifacts != '0'
@@ -256,7 +262,9 @@ jobs:
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
 
       - name: lets see 
-        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
+        run: |
+          docker images 
+          docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 
       - name: Check current dir 
         run: | 
