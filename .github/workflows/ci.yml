@@ -231,18 +231,15 @@ jobs:
           github-token: ${{ github.token }}
 
 
-      - name: check images
-        run: |
-          docker images
-          docker load --input mypostgis.tar
-          docker images
+      - name: load postgis tar
+        run: docker load --input mypostgis.tar
 
 
-      - name: Display structure of downloaded files
-        if: steps.checkArtifact.outputs.numbArtifacts != '0'
-        run: |
-          ls -la myartifact 
-          du -sh myartifact
+      #- name: Display structure of downloaded files
+      #  if: steps.checkArtifact.outputs.numbArtifacts != '0'
+      #  run: |
+      #    ls -la myartifact 
+      #    du -sh myartifact
 
 
 
@@ -261,16 +258,16 @@ jobs:
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
 
-      - name: lets see 
-        run: |
-          docker images 
-          docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
+      #- name: lets see 
+      #  run: |
+      #    docker images 
+      #    docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 
-      - name: Check current dir 
-        run: | 
-          ls -lash 
-          ls -lash cachedDockerBuild1
-          du -sh cachedDockerBuild1
+      #- name: Check current dir 
+      #  run: | 
+      #    ls -lash 
+      #    ls -lash cachedDockerBuild1
+      #    du -sh cachedDockerBuild1
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
@@ -284,6 +281,7 @@ jobs:
         run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300
 
       - name: save to tar 
+        if: steps.downloadPostGisTar.outcome != 'success'
         run: |
           docker save postgis/postgis:13-3.5 > mypostgis.tar 
           ls -lash mypostgis.tar
