@@ -256,11 +256,11 @@ jobs:
 
       - name: Build Docker Containers
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
-        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
+        run: docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
 
-      #- name: lets see 
-      #  run: |
-      #    docker images 
+      - name: lets see 
+        run: |
+          docker images 
       #    docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 
       #- name: Check current dir 
