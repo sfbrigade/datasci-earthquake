@@ -258,19 +258,10 @@ jobs:
       - name: lets see 
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 
-      - name: version 
-        run: docker compose version 
-
-      - name: list drivers 
-        run: docker buildx ls 
-
-      - name: info 
-        run: docker info 
-
       - name: Check current dir 
         run: | 
-          ls -la 
-          ls -la cachedDockerBuild1
+          ls -lash 
+          ls -lash cachedDockerBuild1
           du -sh cachedDockerBuild1
 
       - name: Upload Docker build
@@ -291,7 +282,7 @@ jobs:
 
       - name: Upload PostGIS TAR
         uses: actions/upload-artifact@v7
-        #if: steps.downloadCachedDockerBuild.outcome != 'success'
+        if: steps.downloadPostGisTar.outcome != 'success'
         with:
           name: postgisTar
           path: mypostgis.tar
