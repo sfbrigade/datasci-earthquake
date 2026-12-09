@@ -9,7 +9,9 @@ services:
     #  context: ./backend/database
     #  dockerfile: Dockerfile
       cache_to:
-        - type=local,dest=alrighty
+        - type=local,dest=cachedDockerBuild
+      cache_from:
+        - type=local,src=myartifact
     container_name: my_postgis_db
     restart: always
     env_file:
@@ -32,7 +34,9 @@ services:
     image: postgis/postgis:13-3.5 
     build:
       cache_to:
-        - type=local,dest=alrighty
+        - type=local,dest=cachedDockerBuild
+      cache_from:
+        - type=local,src=myartifact
     #  context: ./backend/database
     #  dockerfile: Dockerfile
     container_name: my_postgis_db_test
