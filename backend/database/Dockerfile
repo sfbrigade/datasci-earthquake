@@ -7,7 +7,9 @@ FROM postgres:15
 
 RUN apt install -y postgresql-common
 RUN yes | /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
-RUN apt list 'postgresql-15-postgis-3*'
+RUN apt-cache policy | grep 'postgres'
+
+RUN apt list 'postgresql-15-post*'
 
 #ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1
 ARG POSTGIS_VERSION=3.7.0+dfsg-2.pgdg24.04+1
