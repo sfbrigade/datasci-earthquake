@@ -182,7 +182,7 @@ jobs:
       - name: Check existence of cached Docker build
         id: checkArtifact
         run: | 
-          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=cachedDockerBuild)
+          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=cachedDockerBuild1)
           echo $artifacts
           numbArtifacts=$(jq '.artifacts | length' <<< "$artifacts") 
           if [ "$numbArtifacts" -ne 0 ]; then
@@ -200,7 +200,7 @@ jobs:
         uses: actions/download-artifact@v7
         if: steps.checkArtifact.outputs.numbArtifacts != '0'
         with:
-          name: cachedDockerBuild 
+          name: cachedDockerBuild1 
           run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
           path: myartifact 
           github-token: ${{ github.token }}
@@ -226,7 +226,7 @@ jobs:
 
       - name: Build Docker Containers
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
-        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild 
+        run: docker buildx bake -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
 
       - name: lets see 
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
@@ -243,15 +243,15 @@ jobs:
       - name: Check current dir 
         run: | 
           ls -la 
-          ls -la cachedDockerBuild
-          du -sh cachedDockerBuild
+          ls -la cachedDockerBuild1
+          du -sh cachedDockerBuild1
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
         if: steps.downloadCachedDockerBuild.outcome != 'success'
         with:
-          name: cachedDockerBuild 
-          path: cachedDockerBuild
+          name: cachedDockerBuild1 
+          path: cachedDockerBuild1
 
 
       - name: Start Services
