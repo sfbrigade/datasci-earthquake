@@ -7,7 +7,8 @@ FROM postgres:15
 
 RUN apt install -y postgresql-common
 RUN yes | /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
-RUN apt-cache policy | grep 'postgres'
+RUN apt policy 
+RUN apt policy | grep 'postgres'
 
 RUN apt list 'postgresql-15-post*'
 
