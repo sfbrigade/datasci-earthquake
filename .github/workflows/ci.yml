@@ -231,6 +231,9 @@ jobs:
       - name: lets see 
         run: docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 
+      - name: version 
+        run: docker compose version 
+
       - name: Check current dir 
         run: | 
           ls -la 
