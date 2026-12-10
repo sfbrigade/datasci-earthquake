@@ -93,6 +93,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      tags:
+        - "datasci-earthquake-frontend:latest"
     env_file:
       - .env
     environment:
