@@ -289,13 +289,18 @@ jobs:
       - name: Check current dir 
         run: | 
           ls -lash 
-          echo 'o'
           echo 'look at myartifact......'
           ls -lash myartifact
           du -sh myartifact
           echo 'look at cachedDockerBuild1......'
           ls -lash cachedDockerBuild1
           du -sh cachedDockerBuild1
+          echo 'look at cachedDockerBuild1/xxx......'
+          ls -lash cachedDockerBuild1/backend
+          du -sh cachedDockerBuild1/backend
+          echo 'look at cachedDockerBuild1/yyy......'
+          ls -lash cachedDockerBuild1/db
+          du -sh cachedDockerBuild1/db
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
