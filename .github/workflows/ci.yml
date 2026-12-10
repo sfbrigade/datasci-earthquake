@@ -268,6 +268,7 @@ jobs:
       - name: Check current dir 
         run: | 
           ls -lash 
+          echo 'o'
           echo 'look at myartifact......'
           ls -lash myartifact
           du -sh myartifact
