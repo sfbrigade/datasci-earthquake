@@ -211,15 +211,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: Download cached Docker build 
-        id: downloadCachedDockerBuild
-        uses: actions/download-artifact@v7
-        if: steps.checkArtifact.outputs.numbArtifacts != '0'
-        with:
-          name: cachedDockerBuild1 
-          run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
-          path: myartifact 
-          github-token: ${{ github.token }}
+      #- name: Download cached Docker build 
+      #  id: downloadCachedDockerBuild
+      #  uses: actions/download-artifact@v7
+      #  if: steps.checkArtifact.outputs.numbArtifacts != '0'
+      #  with:
+      #    name: cachedDockerBuild1 
+      #    run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
+      #    path: myartifact 
+      #    github-token: ${{ github.token }}
 
       - name: Download PostGIS Tar
         id: downloadPostGisTar
@@ -235,11 +235,11 @@ jobs:
         run: docker load --input mypostgis.tar
 
 
-      - name: Display structure of downloaded files
-        if: steps.checkArtifact.outputs.numbArtifacts != '0'
-        run: |
-          ls -la myartifact 
-          du -sh myartifact
+      #- name: Display structure of downloaded files
+      #  if: steps.checkArtifact.outputs.numbArtifacts != '0'
+      #  run: |
+      #    ls -la myartifact 
+      #    du -sh myartifact
 
 
 
@@ -257,9 +257,9 @@ jobs:
       - name: Build Docker Containers
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: |
-          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend  --print
-          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend  
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend --set db.cache-from=type=local,src=myartifact/db  --set db.cache-to=type=local,dest=cachedDockerBuild1/db --set db_test.cache-from=type=local,src=myartifact/db_test  --set db_test.cache-to=type=local,dest=cachedDockerBuild1/db_test  --print
 
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend --set db.cache-from=type=local,src=myartifact/db  --set db.cache-to=type=local,dest=cachedDockerBuild1/db --set db_test.cache-from=type=local,src=myartifact/db_test  --set db_test.cache-to=type=local,dest=cachedDockerBuild1/db_test  
       - name: lets see 
         run: |
           echo 'haha' \
@@ -281,7 +281,7 @@ jobs:
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
-        if: steps.downloadCachedDockerBuild.outcome != 'success'
+        #if: steps.downloadCachedDockerBuild.outcome != 'success'
         with:
           name: cachedDockerBuild1 
           path: cachedDockerBuild1
