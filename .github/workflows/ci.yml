@@ -195,44 +195,44 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: Check existence of PostGIS TAR
-        id: checkPostGisTar
-        run: | 
-          artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=postgisTar)
-          echo $artifacts
-          numbPostGisTar=$(jq '.artifacts | length' <<< "$artifacts") 
-          if [ "$numbPostGisTar" -ne 0 ]; then
-            myRunIdPostGisTar=$(jq '.artifacts[0].workflow_run.id' <<< "$artifacts") 
-            echo "myRunIdPostGisTar = $myRunIdPostGisTar"
-            echo "myRunIdPostGisTar=$myRunIdPostGisTar" >> "$GITHUB_OUTPUT"
-          fi
-          echo "numbPostGisTar=$numbPostGisTar" 
-          echo "numbPostGisTar=$numbPostGisTar" >> "$GITHUB_OUTPUT"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      #- name: Check existence of PostGIS TAR
+      #  id: checkPostGisTar
+      #  run: | 
+      #    artifacts=$(gh api repos/${{ job.workflow_repository }}/actions/artifacts?name=postgisTar)
+      #    echo $artifacts
+      #    numbPostGisTar=$(jq '.artifacts | length' <<< "$artifacts") 
+      #    if [ "$numbPostGisTar" -ne 0 ]; then
+      #      myRunIdPostGisTar=$(jq '.artifacts[0].workflow_run.id' <<< "$artifacts") 
+      #      echo "myRunIdPostGisTar = $myRunIdPostGisTar"
+      #      echo "myRunIdPostGisTar=$myRunIdPostGisTar" >> "$GITHUB_OUTPUT"
+      #    fi
+      #    echo "numbPostGisTar=$numbPostGisTar" 
+      #    echo "numbPostGisTar=$numbPostGisTar" >> "$GITHUB_OUTPUT"
+      #  env:
+      #    GH_TOKEN: ${{ github.token }}
 
-      #- name: Download cached Docker build 
-      #  id: downloadCachedDockerBuild
-      #  uses: actions/download-artifact@v7
-      #  if: steps.checkArtifact.outputs.numbArtifacts != '0'
-      #  with:
-      #    name: cachedDockerBuild1 
-      #    run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
-      #    path: myartifact 
-      #    github-token: ${{ github.token }}
-
-      - name: Download PostGIS Tar
-        id: downloadPostGisTar
+      - name: Download cached Docker build 
+        id: downloadCachedDockerBuild
         uses: actions/download-artifact@v7
-        if: steps.checkPostGisTar.outputs.numbPostGisTar != '0'
+        if: steps.checkArtifact.outputs.numbArtifacts != '0'
         with:
-          name: postgisTar
-          run-id: ${{ steps.checkPostGisTar.outputs.myRunIdPostGisTar }} 
+          name: cachedDockerBuild1 
+          run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
+          path: myartifact 
           github-token: ${{ github.token }}
 
+      #- name: Download PostGIS Tar
+      #  id: downloadPostGisTar
+      #  uses: actions/download-artifact@v7
+      #  if: steps.checkPostGisTar.outputs.numbPostGisTar != '0'
+      #  with:
+      #    name: postgisTar
+      #    run-id: ${{ steps.checkPostGisTar.outputs.myRunIdPostGisTar }} 
+      #    github-token: ${{ github.token }}
 
-      - name: load postgis tar
-        run: docker load --input mypostgis.tar
+
+      #- name: load postgis tar
+      #  run: docker load --input mypostgis.tar
 
 
       #- name: Display structure of downloaded files
@@ -281,7 +281,7 @@ jobs:
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
-        #if: steps.downloadCachedDockerBuild.outcome != 'success'
+        if: steps.downloadCachedDockerBuild.outcome != 'success'
         with:
           name: cachedDockerBuild1 
           path: cachedDockerBuild1
@@ -290,18 +290,18 @@ jobs:
       - name: Start Services
         run: docker compose -f compose.yaml -f compose.ci.yaml up --no-build -d --wait --wait-timeout 300
 
-      - name: save to tar 
-        if: steps.downloadPostGisTar.outcome != 'success'
-        run: |
-          docker save postgis/postgis:13-3.5 > mypostgis.tar 
-          ls -lash mypostgis.tar
+      #- name: save to tar 
+      #  if: steps.downloadPostGisTar.outcome != 'success'
+      #  run: |
+      #    docker save postgis/postgis:13-3.5 > mypostgis.tar 
+      #    ls -lash mypostgis.tar
 
-      - name: Upload PostGIS TAR
-        uses: actions/upload-artifact@v7
-        if: steps.downloadPostGisTar.outcome != 'success'
-        with:
-          name: postgisTar
-          path: mypostgis.tar
+      #- name: Upload PostGIS TAR
+      #  uses: actions/upload-artifact@v7
+      #  if: steps.downloadPostGisTar.outcome != 'success'
+      #  with:
+      #    name: postgisTar
+      #    path: mypostgis.tar
 
       - name: Docker Backend Logs
         if: always()
