@@ -8,6 +8,8 @@ services:
     build:
       context: ./backend/database
       dockerfile: Dockerfile
+      tags:
+        - "datasci-earthquake-db"
       #cache_to:
       #  - type=local,dest=cachedDockerBuild
       #cache_from:
@@ -39,6 +41,8 @@ services:
       #  - type=local,src=myartifact
       context: ./backend/database
       dockerfile: Dockerfile
+      tags:
+        - "datasci-earthquake-db_test"
     container_name: my_postgis_db_test
     restart: always
     env_file:
