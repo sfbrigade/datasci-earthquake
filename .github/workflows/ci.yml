@@ -255,11 +255,29 @@ jobs:
       #      ${{ runner.os }}-buildx-
 
       - name: Build Docker Containers
-        #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: |
-          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend --set db.cache-from=type=local,src=myartifact/db  --set db.cache-to=type=local,dest=cachedDockerBuild1/db --set db_test.cache-from=type=local,src=myartifact/db_test  --set db_test.cache-to=type=local,dest=cachedDockerBuild1/db_test  --print
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml \
+            --set backend.cache-from=type=local,src=myartifact/backend \ 
+            --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend,compression=zstd \
+            --set frontend.cache-from=type=local,src=myartifact/frontend \
+            --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend,compression=zstd \
+            --set db.cache-from=type=local,src=myartifact/db \
+            --set db.cache-to=type=local,dest=cachedDockerBuild1/db,compression=zstd \
+            --set db_test.cache-from=type=local,src=myartifact/db_test \
+            --set db_test.cache-to=type=local,dest=cachedDockerBuild1/db_test,compression=zstd  --print
 
-          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend --set db.cache-from=type=local,src=myartifact/db  --set db.cache-to=type=local,dest=cachedDockerBuild1/db --set db_test.cache-from=type=local,src=myartifact/db_test  --set db_test.cache-to=type=local,dest=cachedDockerBuild1/db_test  
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml \
+            --set backend.cache-from=type=local,src=myartifact/backend \ 
+            --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend,compression=zstd \
+            --set frontend.cache-from=type=local,src=myartifact/frontend \
+            --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend,compression=zstd \
+            --set db.cache-from=type=local,src=myartifact/db \
+            --set db.cache-to=type=local,dest=cachedDockerBuild1/db,compression=zstd \
+            --set db_test.cache-from=type=local,src=myartifact/db_test \
+            --set db_test.cache-to=type=local,dest=cachedDockerBuild1/db_test,compression=zstd  
+
+
+          #docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend --set db.cache-from=type=local,src=myartifact/db  --set db.cache-to=type=local,dest=cachedDockerBuild1/db --set db_test.cache-from=type=local,src=myartifact/db_test  --set db_test.cache-to=type=local,dest=cachedDockerBuild1/db_test  
       - name: lets see 
         run: |
           docker images 
