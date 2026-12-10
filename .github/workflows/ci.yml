@@ -211,15 +211,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      #- name: Download cached Docker build 
-      #  id: downloadCachedDockerBuild
-      #  uses: actions/download-artifact@v7
-      #  if: steps.checkArtifact.outputs.numbArtifacts != '0'
-      #  with:
-      #    name: cachedDockerBuild1 
-      #    run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
-      #    path: myartifact 
-      #    github-token: ${{ github.token }}
+      - name: Download cached Docker build 
+        id: downloadCachedDockerBuild
+        uses: actions/download-artifact@v7
+        if: steps.checkArtifact.outputs.numbArtifacts != '0'
+        with:
+          name: cachedDockerBuild1 
+          run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
+          path: myartifact 
+          github-token: ${{ github.token }}
 
       - name: Download PostGIS Tar
         id: downloadPostGisTar
@@ -235,11 +235,11 @@ jobs:
         run: docker load --input mypostgis.tar
 
 
-      #- name: Display structure of downloaded files
-      #  if: steps.checkArtifact.outputs.numbArtifacts != '0'
-      #  run: |
-      #    ls -la myartifact 
-      #    du -sh myartifact
+      - name: Display structure of downloaded files
+        if: steps.checkArtifact.outputs.numbArtifacts != '0'
+        run: |
+          ls -la myartifact 
+          du -sh myartifact
 
 
 
@@ -281,7 +281,7 @@ jobs:
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
-        #if: steps.downloadCachedDockerBuild.outcome != 'success'
+        if: steps.downloadCachedDockerBuild.outcome != 'success'
         with:
           name: cachedDockerBuild1 
           path: cachedDockerBuild1
