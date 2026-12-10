@@ -10,7 +10,8 @@ FROM postgres:15
 #RUN apt policy 
 #RUN apt policy | grep 'postgres'
 
-#RUN apt list 'postgresql-15-post*'
+RUN apt list 'postgresql-1*'
+RUN apt list 'postgresql-1*' | grep 'postgis'
 
 #ARG APT_PACKAGE_VERSION=3.6.4+dfsg-2.pgdg13+1
 #ARG APT_PACKAGE_VERSION=3.7.0+dfsg-2.pgdg24.04+1
