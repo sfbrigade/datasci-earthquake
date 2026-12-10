@@ -265,11 +265,15 @@ jobs:
           docker images 
       #    docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 
-      #- name: Check current dir 
-      #  run: | 
-      #    ls -lash 
-      #    ls -lash cachedDockerBuild1
-      #    du -sh cachedDockerBuild1
+      - name: Check current dir 
+        run: | 
+          ls -lash 
+          echo 'look at myartifact......'
+          ls -lash myartifact
+          du -sh myartifact
+          echo 'look at cachedDockerBuild1......'
+          ls -lash cachedDockerBuild1
+          du -sh cachedDockerBuild1
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
