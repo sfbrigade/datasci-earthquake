@@ -277,7 +277,7 @@ jobs:
 
       - name: Upload Docker build
         uses: actions/upload-artifact@v7
-        if: steps.downloadCachedDockerBuild.outcome != 'success'
+        #if: steps.downloadCachedDockerBuild.outcome != 'success'
         with:
           name: cachedDockerBuild1 
           path: cachedDockerBuild1
