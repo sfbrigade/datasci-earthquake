@@ -296,10 +296,10 @@ jobs:
           ls -lash cachedDockerBuild1
           du -sh cachedDockerBuild1
           echo 'look at cachedDockerBuild1/xxx......'
-          ls -lash cachedDockerBuild1/backend
+          ls -lash cachedDockerBuild1/backend/blobs/sha256
           du -sh cachedDockerBuild1/backend
           echo 'look at cachedDockerBuild1/yyy......'
-          ls -lash cachedDockerBuild1/db
+          ls -lash cachedDockerBuild1/db/blobs
           du -sh cachedDockerBuild1/db
 
       - name: Upload Docker build
