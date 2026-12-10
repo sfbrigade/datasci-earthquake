@@ -12,14 +12,16 @@ FROM postgres:15
 
 #RUN apt list 'postgresql-15-post*'
 
-#ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg13+1
-ARG POSTGIS_VERSION=3.7.0+dfsg-2.pgdg24.04+1
+#ARG APT_PACKAGE_VERSION=3.6.4+dfsg-2.pgdg13+1
+#ARG APT_PACKAGE_VERSION=3.7.0+dfsg-2.pgdg24.04+1
+ARG APT_PACKAGE_VERSION=3.4.2+dfsg-1ubuntu3.1
+ARG POSTGRES_VERSION=16
 
 # Install PostGIS and its PostgreSQL 15 integration.
 # (spatial db extension for geographic queries)
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-    postgis postgresql-15-postgis-3=$POSTGIS_VERSION postgresql-15-postgis-3-scripts=$POSTGIS_VERSION \
+    postgis postgresql-$POSTGRES_VERSION-postgis-3=$APT_PACKAGE_VERSION postgresql-$POSTGRES_VERSION-postgis-3-scripts=$APT_PACKAGE_VERSION \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy init scripts that enable PostGIS on first container start.
