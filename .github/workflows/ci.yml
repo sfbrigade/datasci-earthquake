@@ -211,15 +211,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: Download cached Docker build 
-        id: downloadCachedDockerBuild
-        uses: actions/download-artifact@v7
-        if: steps.checkArtifact.outputs.numbArtifacts != '0'
-        with:
-          name: cachedDockerBuild1 
-          run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
-          path: myartifact 
-          github-token: ${{ github.token }}
+      #- name: Download cached Docker build 
+      #  id: downloadCachedDockerBuild
+      #  uses: actions/download-artifact@v7
+      #  if: steps.checkArtifact.outputs.numbArtifacts != '0'
+      #  with:
+      #    name: cachedDockerBuild1 
+      #    run-id: ${{ steps.checkArtifact.outputs.myRunId }} 
+      #    path: myartifact 
+      #    github-token: ${{ github.token }}
 
       - name: Download PostGIS Tar
         id: downloadPostGisTar
@@ -257,11 +257,14 @@ jobs:
       - name: Build Docker Containers
         #run: docker compose -f compose.yaml -f compose.ci.yaml build
         run: |
-          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 --print
-          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set *.cache-from=type=local,src=myartifact --set *.cache-to=type=local,dest=cachedDockerBuild1 
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend  --print
+          docker buildx bake --load -f compose.yaml -f compose.ci.yaml --set backend.cache-from=type=local,src=myartifact/backend  --set backend.cache-to=type=local,dest=cachedDockerBuild1/backend --set frontend.cache-from=type=local,src=myartifact/frontend  --set frontend.cache-to=type=local,dest=cachedDockerBuild1/frontend  
 
       - name: lets see 
         run: |
+          echo 'haha' \
+            grep 'h'
+          echo 'o'
           docker images 
       #    docker buildx bake -f compose.yaml -f compose.ci.yaml --list=targets 
 
