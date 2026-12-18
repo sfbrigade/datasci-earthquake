@@ -26,6 +26,7 @@ services:
       start_period: 30s
 
   db_test:
+    image: postgis/postgis:15-3.5
     #build:
     #  context: ./backend/database
     #  dockerfile: Dockerfile
