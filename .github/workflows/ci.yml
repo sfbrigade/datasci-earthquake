@@ -97,8 +97,20 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+  what: 
+    runs-on: ubuntu-latest
+    needs: changes
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix_postgis_extension_version
+      - uses: psf/black@stable
+        with:
+          options: "--check --verbose"
+          src: "./backend" 
+
   black_lint_and_mypy_type_check:
-    if: needs.changes.outputs.code_changed == 'true'
+    if: needs.changes.outputs.code_changed == 'truea'
     runs-on: ubuntu-latest
     needs: changes
     steps:
