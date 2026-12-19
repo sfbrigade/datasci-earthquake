@@ -118,8 +118,9 @@ jobs:
       - name: Check code formatting with black
         run: |
           pwd
+          cd backend
           echo 'oooooo.....' 
-          black --check --verbose backend 2>&1
+          black --check --verbose .
       - name: Type check with mypy
         run: mypy --config-file mypy.ini .
 
