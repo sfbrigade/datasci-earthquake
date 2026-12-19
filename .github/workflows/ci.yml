@@ -110,11 +110,11 @@ jobs:
       - name: check me
         run: ls -la 
 
-      #- name: Install uv
-      #  run: curl -sSL https://astral.sh/uv/install.sh | sh
-      #- name: Install dependencies with uv
-      #  run: |
-      #    uv pip install --system --group ../../backend/pyproject.toml:linting
+      - name: Install uv
+        run: curl -sSL https://astral.sh/uv/install.sh | sh
+      - name: Install dependencies with uv
+        run: |
+          uv pip install --system --group backend/pyproject.toml:linting
       #- name: Check code formatting with black
       #  run: black --check .
       #- name: Type check with mypy
