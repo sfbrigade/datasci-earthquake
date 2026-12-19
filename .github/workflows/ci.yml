@@ -115,10 +115,10 @@ jobs:
       - name: Install dependencies with uv
         run: |
           uv pip install --system --no-deps --group backend/pyproject.toml:linting
-      #- name: Check code formatting with black
-      #  run: black --check .
-      #- name: Type check with mypy
-      #  run: mypy --config-file mypy.ini .
+      - name: Check code formatting with black
+        run: black --check .
+      - name: Type check with mypy
+        run: mypy --config-file mypy.ini .
 
   nextjs_build_check:
     if: needs.changes.outputs.code_changed == 'truea'
