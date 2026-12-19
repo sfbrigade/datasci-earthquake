@@ -114,7 +114,7 @@ jobs:
         run: curl -sSL https://astral.sh/uv/install.sh | sh
       - name: Install dependencies with uv
         run: |
-          uv pip install --system --group backend/pyproject.toml:linting
+          uv pip install --system --no-deps --group backend/pyproject.toml:linting
       #- name: Check code formatting with black
       #  run: black --check .
       #- name: Type check with mypy
