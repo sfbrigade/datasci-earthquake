@@ -111,7 +111,7 @@ jobs:
 
   black_lint_and_mypy_type_check:
     if: needs.changes.outputs.code_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: changes
     steps:
       - uses: actions/checkout@v4
