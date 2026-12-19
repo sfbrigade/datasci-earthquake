@@ -119,6 +119,8 @@ jobs:
         run: |
           pwd
           cd backend
+          pwd
+          ls -la
           echo 'oooooo.....' 
           black --check --verbose .
       - name: Type check with mypy

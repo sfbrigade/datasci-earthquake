@@ -122,3 +122,5 @@ exclude = [
     "*.log",
     "tests"
 ]
+
+[tool.black]
