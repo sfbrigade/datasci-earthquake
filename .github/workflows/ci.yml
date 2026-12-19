@@ -123,8 +123,8 @@ jobs:
           ls -la
           echo 'oooooo.....' 
           black --check --verbose . 2> haha.txt
-          echo 'hhh....'
-          cat haha.txt
+          #echo 'hhh....'
+          #cat haha.txt
       - name: Type check with mypy
         run: mypy --config-file mypy.ini .
 
