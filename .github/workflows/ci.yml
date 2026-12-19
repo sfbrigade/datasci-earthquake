@@ -128,9 +128,9 @@ jobs:
         run: curl -sSL https://astral.sh/uv/install.sh | sh
       - name: Install dependencies with uv
         run: |
-          uv pip install --system black==24.10.0 mypy
-          uv pip install --system fastapi pydantic pydantic-settings sqlalchemy GeoAlchemy2 pytest
-          #uv pip install --system --no-deps --group backend/pyproject.toml:linting
+          #uv pip install --system black==24.10.0 mypy
+          #uv pip install --system fastapi pydantic pydantic-settings sqlalchemy GeoAlchemy2 pytest
+          uv pip install --system --no-deps --group backend/pyproject.toml:linting
       - name: Check code formatting with black
         run: |
           black --check --verbose . 
