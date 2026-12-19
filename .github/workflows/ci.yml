@@ -119,7 +119,7 @@ jobs:
         run: |
           pwd
           echo 'oooooo.....' 
-          black --check backend 
+          black --check --verbose backend 
       - name: Type check with mypy
         run: mypy --config-file mypy.ini .
 
