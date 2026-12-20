@@ -45,7 +45,16 @@ def get_liquefaction_zones(db: Session = Depends(get_db)):
     """
     # Query the database for all liquefaction zones
     liquefaction_zones = db.query(LiquefactionZone).all()
-
+    
+    with session.begin():
+      a = ["liquefaction_zones", "soft_story_properties", "tsunami_zones"]
+      for aa in a:
+        res = session.execute(text(f"select * from {aa}"))
+        count = 0
+        for r in res:
+          count = count + 1
+        logger.info(f'# of rows in {aa} = {count}')
+   
     print('print it hiiiiii........')
     logger.info('innn....hiiiiii........')
     logger.info(f'innn....hiiiiii......{db.get_bind().url}..')
