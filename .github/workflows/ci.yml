@@ -110,7 +110,7 @@ jobs:
   #        src: "./backend" 
 
   black_lint_and_mypy_type_check:
-    if: needs.changes.outputs.code_changed == 'true'
+    if: needs.changes.outputs.code_changed == 'truea'
     runs-on: ubuntu-24.04
     needs: changes
     steps:
