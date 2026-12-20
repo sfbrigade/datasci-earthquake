@@ -36,6 +36,7 @@ class LiquefactionZone(Base):
     @hybrid_property
     def multipolygon_as_geosjon(self):
         """Convert multipolygons to a geojson"""
+        print('type of self.geometry = {type(self.geometry)}')
         return to_geojson(to_shape(self.geometry))
 
     def __repr__(self) -> str:

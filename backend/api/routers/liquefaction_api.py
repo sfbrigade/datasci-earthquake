@@ -49,7 +49,7 @@ def get_liquefaction_zones(db: Session = Depends(get_db)):
     # If no zones are found, raise a 404 error
     if not liquefaction_zones:
         raise HTTPException(status_code=404, detail="No liquefaction zones found")
-
+    print('hiiiiii........')
     features = [
         LiquefactionFeature.from_sqlalchemy_model(zone) for zone in liquefaction_zones
     ]
