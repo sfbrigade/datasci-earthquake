@@ -332,6 +332,10 @@ jobs:
       - name: Start Services
         run: docker compose -f compose.yaml -f compose.ci.yaml up --no-build -d --wait --wait-timeout 300
 
+      - name: curl it
+        run: curl http://0.0.0.0:8000/api/liquefaction-zones
+
+
       #- name: save to tar 
       #  if: steps.downloadPostGisTar.outcome != 'success'
       #  run: |
