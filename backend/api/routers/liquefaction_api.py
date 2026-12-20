@@ -4,6 +4,8 @@ from fastapi import Depends, HTTPException, APIRouter, Query
 from typing import Optional
 from ..tags import Tags
 from sqlalchemy.orm import Session
+from sqlalchemy import text
+
 from geoalchemy2.shape import from_shape
 from shapely.geometry import Point
 from backend.database.session import get_db
