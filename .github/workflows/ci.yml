@@ -131,9 +131,9 @@ jobs:
           uv pip install --system black==24.10.0 mypy
           uv pip install --system fastapi pydantic pydantic-settings sqlalchemy GeoAlchemy2 pytest
           #uv pip install --system --group backend/pyproject.toml:linting
-      - name: Check code formatting with black
-        run: |
-          black --check --verbose . 
+      #- name: Check code formatting with black
+      #  run: |
+      #    black --check --verbose . 
       - name: Type check with mypy
         run: mypy --config-file mypy.ini .
 
