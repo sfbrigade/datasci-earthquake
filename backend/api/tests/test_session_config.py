@@ -10,7 +10,9 @@ from backend.database.session import get_db
 # Set up a test database engine
 @pytest.fixture(scope="session")
 def test_engine():
-    engine = create_engine(settings.database_url_sqlalchemy)
+    orig = settings.database_url_sqlalchemy
+    nn = orig.replace("postgresql+psycopg2", "postgresql+psycopg")
+    engine = create_engine(nn)
     yield engine
 
 
