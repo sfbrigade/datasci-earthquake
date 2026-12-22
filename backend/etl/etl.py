@@ -35,6 +35,7 @@ class Tsunami:
     newdf['global_id'] = dataframe['GlobalID']
     newdf['shape_length'] = dataframe['Shape__Length']
     newdf['shape_area'] = dataframe['Shape__Area']
+    newdf['update_timestamp'] = pd.Timestamp.now()
      
     return newdf 
 
@@ -56,6 +57,7 @@ class Liquefaction:
     
     newdf["shape_length"] = dataframe["shape_leng"]
     newdf["shape_area"] = dataframe["shape_area"]
+    newdf['update_timestamp'] = pd.Timestamp.now()
 
     return newdf
 
