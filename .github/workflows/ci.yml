@@ -136,7 +136,7 @@ jobs:
       #    black --check --verbose . 
       - name: Type check with mypy
         run: |
-          uv pip install --system types-shapely 
+          #uv pip install --system types-shapely 
           mypy --config-file mypy.ini backend/api/models
 
   nextjs_build_check:
