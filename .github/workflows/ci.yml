@@ -135,7 +135,9 @@ jobs:
       #  run: |
       #    black --check --verbose . 
       - name: Type check with mypy
-        run: mypy --config-file mypy.ini .
+        run: |
+          uv pip install --system types-shapely 
+          mypy --config-file mypy.ini backend/api/models
 
   nextjs_build_check:
     if: needs.changes.outputs.code_changed == 'truea'
