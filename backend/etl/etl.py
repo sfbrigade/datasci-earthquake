@@ -13,7 +13,7 @@ from backend.database.session import get_engine
 #from psycopg.types.shapely import register_shapely
 
 #from sqlalchemy import table, column, insert, select
-from sqlalchemy import Table, Column, Double, Integer, String, ForeignKey
+from sqlalchemy import Table, Column, DateTime, Double, Integer, String, ForeignKey
 #from sqlalchemy.orm import registry
 from geoalchemy2 import Geometry
 
@@ -70,7 +70,8 @@ CONFIG = {
       "global_id": String(1000),
       "shape_length": Double(),
       "shape_area": Double(),
-      "geometry": Geometry(srid=4326)
+      "geometry": Geometry(srid=4326),
+      "update_timestamp": DateTiime(), 
      },
     'url': "https://services2.arcgis.com/zr3KAIbsRSUyARHG/ArcGIS/rest/services/CA_Tsunami_Hazard_Area/FeatureServer/0/query",
     'params': {
@@ -87,7 +88,8 @@ CONFIG = {
       "liq": String(255),
       "shape_length": Double(),
       "shape_area": Double(),
-      "geometry": Geometry(srid=4326)
+      "geometry": Geometry(srid=4326),
+      "update_timestamp": DateTiime(), 
      },
     'url': "https://data.sf.gov/resource/i4t7-35u3.geojson",
   },
