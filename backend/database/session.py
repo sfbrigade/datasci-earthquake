@@ -15,16 +15,29 @@ def _get_database_url() -> str:
         case _:
             raise ValueError(f"Unknown environment: {settings.environment}")
 
+db_url = _get_database_url()
+new_one = db_url.replace("postgresql+psycopg2", "postgresql+psycopg")
 
 # Set up the database engine using settings
 engine = create_engine(
-    _get_database_url(),
+    new_one,
     pool_size=10,
     pool_timeout=30,
     max_overflow=5,
     pool_pre_ping=True,
     pool_recycle=3600,
 )
+
+def get_engine():
+  return create_engine(
+    new_one,
+    pool_size=10,
+    pool_timeout=30,
+    max_overflow=5,
+    pool_pre_ping=True,
+    pool_recycle=3600,
+    plugins=["geoalchemy2"],
+  )
 
 logging.getLogger("sqlalchemy.pool").setLevel(logging.WARNING)
 
