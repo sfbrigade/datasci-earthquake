@@ -71,7 +71,7 @@ CONFIG = {
       "shape_length": Double(),
       "shape_area": Double(),
       "geometry": Geometry(srid=4326),
-      "update_timestamp": DateTiime(), 
+      "update_timestamp": DateTime(), 
      },
     'url': "https://services2.arcgis.com/zr3KAIbsRSUyARHG/ArcGIS/rest/services/CA_Tsunami_Hazard_Area/FeatureServer/0/query",
     'params': {
@@ -89,7 +89,7 @@ CONFIG = {
       "shape_length": Double(),
       "shape_area": Double(),
       "geometry": Geometry(srid=4326),
-      "update_timestamp": DateTiime(), 
+      "update_timestamp": DateTime(), 
      },
     'url': "https://data.sf.gov/resource/i4t7-35u3.geojson",
   },
