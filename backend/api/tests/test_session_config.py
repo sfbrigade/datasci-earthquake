@@ -10,13 +10,7 @@ from backend.database.session import get_db
 # Set up a test database engine
 @pytest.fixture(scope="session")
 def test_engine():
-    r = settings.database_url_sqlalchemy_test
-    print(f'r... = {r}')
-    if r.find('@db:') != -1:
-      print(f'.....found @db:')
-    elif r.find('@db_test:') != -1:
-      print(f'.....found @db_test:')
-    engine = create_engine(settings.database_url_sqlalchemy_test)
+    engine = create_engine(settings.database_url_sqlalchemy)
     yield engine
 
 
