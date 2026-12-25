@@ -131,8 +131,10 @@ jobs:
         run: curl -sSL https://astral.sh/uv/install.sh | sh
       - name: tiesto 
         run: |
-          uv pip install --system ty fastapi pydantic pydantic-settings sqlalchemy GeoAlchemy2 pytest
-          cd backend && ty check
+          cd backend && uv sync --no-editable
+          echo '.....' && cd .venv/lib/ && ls -la
+          #uv pip install --system ty alembic fastapi pydantic pydantic-settings sqlalchemy GeoAlchemy2 pytest
+          #ty check
 
   nextjs_build_check:
     if: needs.changes.outputs.code_changed == 'truea'

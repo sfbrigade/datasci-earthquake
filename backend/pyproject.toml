@@ -10,6 +10,7 @@ requires-python = "==3.11.4"
 
 
 dependencies = [
+    "ty",
     "alembic==1.14.0",
     "annotated-types==0.7.0",
     "anyio==4.4.0",
@@ -95,8 +96,19 @@ dev = [
 [tool.hatch.build.targets.wheel]
 packages = [
     "api",
-    "backend"
+    "backend",
+    "etl"
 ]
+
+
+[tool.hatch.build.targets.wheel.sources]
+"etl" = "backend/etl"
+"database" = "backend/database"
+"api" = "backend/api"
+
+[tool.hatch.build.targets.wheel.force-include]
+"__init__.py" = "backend/__init__.py"
+
 
 # Correct syntax for exclusions
 [tool.hatch.build]
