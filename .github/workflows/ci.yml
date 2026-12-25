@@ -86,7 +86,7 @@ jobs:
           fi
 
   eslint:
-    if: needs.changes.outputs.code_changed == 'true'
+    if: needs.changes.outputs.code_changed == 'truea'
     runs-on: ubuntu-latest
     needs: changes
     steps:
@@ -130,10 +130,12 @@ jobs:
       - name: Install uv
         run: curl -sSL https://astral.sh/uv/install.sh | sh
       - name: tiesto 
-        run: pwd && ls -la && cd backend && uvx ty check
+        run: |
+          uv pip install --system fastapi pydantic pydantic-settings sqlalchemy GeoAlchemy2 pytest
+          cd backend && uvx ty check
 
   nextjs_build_check:
-    if: needs.changes.outputs.code_changed == 'true'
+    if: needs.changes.outputs.code_changed == 'truea'
     runs-on: ubuntu-latest
     needs: changes
     env:
@@ -153,7 +155,7 @@ jobs:
     secrets: inherit
 
   docker_build_test:
-    if: always() && needs.changes.outputs.code_changed == 'true' && (needs.get-env.result == 'success' || needs.get-env.result == 'skipped')
+    if: always() && needs.changes.outputs.code_changed == 'truea' && (needs.get-env.result == 'success' || needs.get-env.result == 'skipped')
     runs-on: ubuntu-latest
     needs: [changes, get-env]
     steps:
