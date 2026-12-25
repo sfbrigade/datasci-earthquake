@@ -3,14 +3,14 @@
 # ========================================
 
 # Get the official PostgreSQL 15 image from Docker Hub library.
-FROM postgres:15
+FROM postgis/postgis:13-3.5 
 
 # Install PostGIS and its PostgreSQL 15 integration.
 # (spatial db extension for geographic queries)
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-    postgis postgresql-15-postgis-3 \
-    && rm -rf /var/lib/apt/lists/*
+#RUN apt-get update \
+#    && apt-get install -y --no-install-recommends \
+#    postgis postgresql-15-postgis-3 \
+#    && rm -rf /var/lib/apt/lists/*
 
 # Copy init scripts that enable PostGIS on first container start.
 COPY initdb-postgis.sh /docker-entrypoint-initdb.d/
