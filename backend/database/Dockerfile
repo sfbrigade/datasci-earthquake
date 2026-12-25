@@ -12,10 +12,6 @@ FROM postgis/postgis:13-3.5
 #    postgis postgresql-15-postgis-3 \
 #    && rm -rf /var/lib/apt/lists/*
 
-# Copy init scripts that enable PostGIS on first container start.
-COPY initdb-postgis.sh /docker-entrypoint-initdb.d/
-COPY update-postgis.sh /docker-entrypoint-initdb.d/
-
 # verify row counts from ETL; only used in the "dbscripts" workflow
 COPY verify.sql .
 
