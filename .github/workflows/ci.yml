@@ -193,6 +193,9 @@ jobs:
       - name: Build Docker Containers
         run: docker compose -f compose.yaml -f compose.ci.yaml build
 
+      - name: check this 
+        run: docker images
+
       - name: Start Services
         run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300
 
