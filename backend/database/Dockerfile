@@ -15,10 +15,6 @@ FROM postgis/postgis:13-3.5
 # verify row counts from ETL; only used in the "dbscripts" workflow
 COPY verify.sql .
 
-# Make init scripts executable (called automatically by Postgres on first boot).
-RUN chmod +x /docker-entrypoint-initdb.d/initdb-postgis.sh \
-    && chmod +x /docker-entrypoint-initdb.d/update-postgis.sh
-
 RUN mkdir dbscripts
 
 # Expose the default Postgres port
