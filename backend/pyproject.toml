@@ -97,6 +97,7 @@ dev = [
 packages = [
     "api",
     "backend",
+    "database",
     "etl"
 ]
 
