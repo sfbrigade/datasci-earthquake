@@ -1,7 +1,7 @@
 /* Disclaimer: this is mock data. It should not be relied upon to determine any property’s safety or compliance with the soft story program.*/
 
 -- Create PostGIS extension
--- create extension if not exists postgis;
+create extension if not exists postgis;
 
 set search_path to public;
 
