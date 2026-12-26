@@ -3,7 +3,6 @@
 
 services:
   db:
-    image: postgis-custom
     build:
       context: ./backend/database
       dockerfile: Dockerfile
@@ -46,8 +45,6 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
-    depends_on:
-      - db
 
   backend:
     build:
