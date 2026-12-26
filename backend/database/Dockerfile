@@ -3,7 +3,7 @@
 # ========================================
 
 # Get the official PostgreSQL 15 image from Docker Hub library.
-FROM postgis/postgis:13-3.5 
+FROM postgis/postgis:15-3.7
 
 # Install PostGIS and its PostgreSQL 15 integration.
 # (spatial db extension for geographic queries)
