@@ -5,13 +5,6 @@
 # Get the official PostgreSQL 15 image from Docker Hub library.
 FROM postgis/postgis:15-3.7
 
-# Install PostGIS and its PostgreSQL 15 integration.
-# (spatial db extension for geographic queries)
-#RUN apt-get update \
-#    && apt-get install -y --no-install-recommends \
-#    postgis postgresql-15-postgis-3 \
-#    && rm -rf /var/lib/apt/lists/*
-
 # verify row counts from ETL; only used in the "dbscripts" workflow
 COPY verify.sql .
 
