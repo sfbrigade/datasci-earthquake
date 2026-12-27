@@ -140,8 +140,8 @@ jobs:
 
   docker_build_test:
     if: always() && needs.changes.outputs.code_changed == 'true' && (needs.get-env.result == 'success' || needs.get-env.result == 'skipped')
-    runs-on: ubuntu-latest
-    #runs-on: ubuntu-24.04-arm
+    #runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     needs: [changes, get-env]
     steps:
       - name: Checkout Code
@@ -185,6 +185,9 @@ jobs:
 
       - name: check this
         run: |
+          docker buildx ls 
+          echo '......'
+          docker buildx create --name container-builder --driver docker-container --bootstrap --use
           docker buildx ls 
           echo '......'
           docker info
