@@ -6,6 +6,7 @@ services:
     build:
       context: ./backend/database
       dockerfile: Dockerfile
+    platform: linux/arm64
     container_name: my_postgis_db
     restart: always
     env_file:
@@ -28,6 +29,7 @@ services:
     build:
       context: ./backend/database
       dockerfile: Dockerfile
+    platform: linux/arm64
     container_name: my_postgis_db_test
     restart: always
     env_file:
