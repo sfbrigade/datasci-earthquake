@@ -185,7 +185,7 @@ jobs:
 
       - name: check this
         run: |
-          docker manifest inspect postgis:15-3.7
+          docker manifest inspect postgis/postgis:15-3.7
           echo '..c...'
           docker manifest inspect postgres:15-trixie
           echo '..d..'
