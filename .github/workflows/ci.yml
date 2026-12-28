@@ -185,8 +185,10 @@ jobs:
 
       - name: check this
         run: |
+          docker manifest inspect postgis:15-3.7
+          echo '..c...'
           docker manifest inspect postgres:15-trixie
-          echo '.....'
+          echo '..d..'
           docker manifest inspect --verbose postgres:15-trixie
 
       - name: Cache Docker layers
