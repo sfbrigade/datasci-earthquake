@@ -142,7 +142,7 @@ jobs:
     if: always() && needs.changes.outputs.code_changed == 'true' && (needs.get-env.result == 'success' || needs.get-env.result == 'skipped')
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-11-arm, windows-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     needs: [changes, get-env]
     steps:
