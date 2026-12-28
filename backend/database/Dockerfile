@@ -3,7 +3,8 @@
 # ========================================
 
 # Get the official PostgreSQL 15 image from Docker Hub library.
-FROM postgis/postgis:15-3.7
+#FROM postgis/postgis:15-3.7
+FROM postgis/postgis:15-3.7-alpine
 
 # verify row counts from ETL; only used in the "dbscripts" workflow
 COPY verify.sql .
