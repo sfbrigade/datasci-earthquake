@@ -140,8 +140,10 @@ jobs:
 
   docker_build_test:
     if: always() && needs.changes.outputs.code_changed == 'true' && (needs.get-env.result == 'success' || needs.get-env.result == 'skipped')
-    runs-on: ubuntu-latest
-    #runs-on: ubuntu-24.04-arm
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-11-arm, windows-latest]
+    runs-on: ${{ matrix.os }}
     needs: [changes, get-env]
     steps:
       - name: Checkout Code
