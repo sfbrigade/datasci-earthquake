@@ -19,6 +19,8 @@ services:
       - type: bind
         source: backend/database/verify.sql
         target: /verify.sql
+    ports:
+      - 5433:5432
 
   db_test:
     extends:
