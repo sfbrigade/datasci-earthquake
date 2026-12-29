@@ -194,10 +194,10 @@ jobs:
         run: docker compose config 
 
       - name: Build Docker Containers
-        run: docker compose -f compose.yaml -f compose.ci.yaml build my_postgis_db_test my_postgis_db backend frontend
+        run: docker compose -f compose.yaml -f compose.ci.yaml build db_test db backend frontend
 
       - name: Start Services
-        run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300 my_postgis_db_test my_postgis_db backend frontend
+        run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 300 db_test db backend frontend
 
       - name: Docker Backend Logs
         if: always()
