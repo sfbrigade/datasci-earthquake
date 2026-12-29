@@ -18,7 +18,7 @@ services:
     volumes:
       - type: bind
         source: backend/database/verify.sql
-        target: ./verify.sql
+        target: /verify.sql
 
   db_test:
     extends:
