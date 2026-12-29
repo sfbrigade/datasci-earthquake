@@ -13,7 +13,9 @@ services:
       - 5432:5432
 
   db_gha_dbscripts:
-    extends: db
+    extends:
+      file: common.yaml
+      service: base_db
     container_name: my_postgis_db_gha
     volumes:
       - type: bind
