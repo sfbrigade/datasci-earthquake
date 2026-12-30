@@ -1,0 +1,6 @@
+services:
+  db:
+    volumes:
+      - type: bind
+        source: backend/database/verify.sql
+        target: /verify.sql
