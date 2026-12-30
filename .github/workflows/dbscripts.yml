@@ -60,8 +60,11 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: check this
+        run: docker compose config 
+
       - name: Start Services
-        run: docker compose -f compose.yaml -f compose.ci.yaml up -d --wait --wait-timeout 120 db_gha_dbscripts backend
+        run: docker compose -f compose.yaml -f compose.dbscripts.yaml up -d --wait --wait-timeout 120 db backend
 
       - name: create dump_tsunami.sql 
         run: docker compose exec -e PGPASSWORD=password -T db sh -c "pg_dump --column-inserts -h db -U postgres -f dump_tsunami.sql -t tsunami_zones qsdatabase" 
@@ -107,4 +110,4 @@ jobs:
         run: docker logs datasci-earthquake-backend-1
       
       - name: Clean Up
-        run: docker compose -f compose.yaml -f compose.ci.yaml down backend db_gha_dbscripts
+        run: docker compose -f compose.yaml -f compose.dbscripts.yaml down backend db

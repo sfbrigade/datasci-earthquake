@@ -1,0 +1,18 @@
+services:
+  #db_gha_dbscripts:
+  db:
+    #extends:
+    #  file: common.yaml
+    #  service: base_db
+    #container_name: my_postgis_db_gha
+    volumes:
+      - type: bind
+        source: backend/database/verify.sql
+        target: /verify.sql
+    #ports:
+    #  - 5432:5432
+  
+  #backend:
+  #  depends_on:
+  #    db_gha_dbscripts:
+  #      condition: service_healthy

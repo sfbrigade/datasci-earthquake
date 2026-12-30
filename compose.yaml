@@ -12,17 +12,17 @@ services:
     ports:
       - 5432:5432
 
-  db_gha_dbscripts:
-    extends:
-      file: common.yaml
-      service: base_db
-    container_name: my_postgis_db_gha
-    volumes:
-      - type: bind
-        source: backend/database/verify.sql
-        target: /verify.sql
-    ports:
-      - 5433:5432
+  #db_gha_dbscripts:
+  #  extends:
+  #    file: common.yaml
+  #    service: base_db
+  #  container_name: my_postgis_db_gha
+  #  volumes:
+  #    - type: bind
+  #      source: backend/database/verify.sql
+  #      target: /verify.sql
+  #  ports:
+  #    - 5433:5432
 
   db_test:
     extends:
