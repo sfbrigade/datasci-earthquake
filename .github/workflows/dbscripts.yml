@@ -61,7 +61,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: check this
-        run: docker compose config -f compose.yaml -f compose.dbscripts.yaml
+        run: docker compose -f compose.yaml -f compose.dbscripts.yaml config
 
       - name: Start Services
         run: docker compose -f compose.yaml -f compose.dbscripts.yaml up -d --wait --wait-timeout 120 db backend
