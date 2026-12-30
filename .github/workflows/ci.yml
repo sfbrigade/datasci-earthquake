@@ -191,7 +191,7 @@ jobs:
       #      ${{ runner.os }}-buildx-
 
       - name: check this
-        run: docker compose config 
+        run: docker compose config -f compose.yaml -f compose.ci.yaml
 
       - name: Build Docker Containers
         run: docker compose -f compose.yaml -f compose.ci.yaml build db_test db backend frontend
