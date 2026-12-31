@@ -29,7 +29,6 @@ interface AddressMapperProps {
   tsunamiData: FeatureCollection<Geometry>;
   liquefactionData: FeatureCollection<Geometry>;
   femaRiskData: FeatureCollection<Geometry>;
-  landslideData: FeatureCollection<Geometry>;
 }
 
 export type LayerToggleObjProps = {
@@ -56,7 +55,6 @@ const AddressMapper: React.FC<AddressMapperProps> = ({
   tsunamiData,
   liquefactionData,
   femaRiskData,
-  landslideData,
 }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -173,10 +171,6 @@ const AddressMapper: React.FC<AddressMapperProps> = ({
         name: "Fema Risk Zones",
         data: femaRiskData,
       },
-      {
-        name: "Landslide Zones",
-        data: landslideData,
-      },
     ];
 
     const errors = sources
@@ -198,13 +192,7 @@ const AddressMapper: React.FC<AddressMapperProps> = ({
         closable: true,
       });
     }
-  }, [
-    softStoryData,
-    tsunamiData,
-    liquefactionData,
-    femaRiskData,
-    landslideData,
-  ]);
+  }, [softStoryData, tsunamiData, liquefactionData, femaRiskData]);
 
   return (
     <Box w="full" h="full" m="auto" position="relative">
@@ -249,7 +237,6 @@ const AddressMapper: React.FC<AddressMapperProps> = ({
           tsunamiData={tsunamiData}
           liquefactionData={liquefactionData}
           femaRiskData={femaRiskData}
-          landslideData={landslideData}
           layerToggleObj={layerToggleObj}
           bottomPaddingRatio={bottomPaddingRatio}
         />
