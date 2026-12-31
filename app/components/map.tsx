@@ -33,6 +33,9 @@ const mapOptions: Omit<MapOptions, "container"> = {
     },
   },
 };
+
+const landslideUrl = "/data/LandslideZone.geojson";
+
 interface MapProps {
   lon: number;
   lat: number;
@@ -74,6 +77,7 @@ const Map: React.FC<MapProps> = ({
   const markerRef = useRef<mapboxgl.Marker>(null);
   const toastIdInvalidToken = "invalid-token";
   const toastIdNoToken = "no-token";
+  const toastIdLandslideLoad = "data-load-failed-landslide";
   const lastLon = useRef<number | null>(lon);
   const lastLat = useRef<number | null>(lat);
   const ratioRef = useRef(0);
@@ -145,6 +149,9 @@ const Map: React.FC<MapProps> = ({
 
         map.addSource("fema-risk", { type: "geojson", data: femaRiskData });
 
+        // Landslide loads from its static file in the browser rather than through page props
+        map.addSource("landslide", { type: "geojson", data: landslideUrl });
+
         // FEMA earthquake risk — broad background layer
         map.addLayer({
           id: "femaRiskLayer",
@@ -169,6 +176,18 @@ const Map: React.FC<MapProps> = ({
 
               0,
             ],
+          },
+        });
+
+        // Landslide — fill sits below the liquefaction outlines and tsunami hatch
+        map.addLayer({
+          id: "landslideLayer",
+          source: "landslide",
+          type: "fill",
+          slot: "middle",
+          paint: {
+            "fill-color": resolveColorToken("colors.landslide"),
+            "fill-opacity": 0.4,
           },
         });
 
@@ -252,8 +271,21 @@ const Map: React.FC<MapProps> = ({
           }
         });
 
-        map.on("error", (e) => {
-          if (e.error && e.error.message.includes("access token")) {
+        // Mapbox sets `sourceId` on errors from a source (e.g. a layer file that failed to load), but its event type omits it
+        map.on("error", (e: { error: Error; sourceId?: string }) => {
+          if (e.sourceId === "landslide") {
+            if (!toaster.isVisible(toastIdLandslideLoad)) {
+              toaster.create({
+                id: toastIdLandslideLoad,
+                title: "Data Load Error",
+                description: `Landslide Zones: ${e.error.message}`,
+                type: "error",
+                duration: 5000,
+                closable: true,
+              });
+            }
+            console.error(`Failed to load ${landslideUrl}:`, e.error);
+          } else if (e.error && e.error.message.includes("access token")) {
             if (!toaster.isVisible(toastIdInvalidToken)) {
               toaster.create({
                 id: toastIdInvalidToken,

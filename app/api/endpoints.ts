@@ -12,6 +12,7 @@ export const API_ENDPOINTS = {
   isInTsunamiZone: `${API_URL}/tsunami-zones/is-in-tsunami-zone`,
   isInLiquefactionZone: `${API_URL}/liquefaction-zones/is-in-liquefaction-zone`,
   getFemaZone: `${API_URL}/fema/get-fema-zone`,
+  isInLandslideZone: `${API_URL}/landslide-zones/is-in-landslide-zone`,
 };
 
 export const CDN_ENDPOINTS = {

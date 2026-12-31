@@ -4,6 +4,7 @@ import "@testing-library/jest-dom";
 
 import { Provider } from "../ui/provider";
 import Map from "../map";
+import { toaster } from "@/components/ui/toaster";
 import type { LayerToggleObjProps } from "../address-mapper";
 
 const mockMapInstance = {
@@ -266,4 +267,74 @@ describe("Map", () => {
       );
     }
   );
+
+  it("adds the hazard fills in back-to-front draw order", () => {
+    renderMap();
+
+    act(() => {
+      const onLoad = mockMapInstance.on.mock.calls.find(
+        ([event]) => event === "load"
+      )![1];
+      onLoad();
+    });
+
+    const addedIds = mockMapInstance.addLayer.mock.calls.map(
+      ([layer]) => layer.id
+    );
+
+    // Mapbox draws later layers on top within a slot. The landslide fill has to
+    // sit above the broad FEMA tint but below the liquefaction outlines and the
+    // tsunami hatch, or it covers them.
+    expect(addedIds).toEqual([
+      "femaRiskLayer",
+      "landslideLayer",
+      "seismicBackgroundLayer",
+      "seismicBorderOuterLayer",
+      "seismicBorderInnerLayer",
+      "tsunamiInnerLayer",
+    ]);
+  });
+
+  it("loads the landslide layer from its static file", () => {
+    renderMap();
+
+    act(() => {
+      const onLoad = mockMapInstance.on.mock.calls.find(
+        ([event]) => event === "load"
+      )![1];
+      onLoad();
+    });
+
+    expect(mockMapInstance.addSource).toHaveBeenCalledWith("landslide", {
+      type: "geojson",
+      data: "/data/LandslideZone.geojson",
+    });
+  });
+
+  it("shows a data load error when the landslide file fails to load", () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    renderMap();
+
+    act(() => {
+      const onLoad = mockMapInstance.on.mock.calls.find(
+        ([event]) => event === "load"
+      )![1];
+      onLoad();
+    });
+
+    const onError = mockMapInstance.on.mock.calls.find(
+      ([event]) => event === "error"
+    )![1];
+    act(() => {
+      onError({ error: new Error("Not Found"), sourceId: "landslide" });
+    });
+
+    expect(toaster.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "data-load-failed-landslide",
+        title: "Data Load Error",
+        description: "Landslide Zones: Not Found",
+      })
+    );
+  });
 });

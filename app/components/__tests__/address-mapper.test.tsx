@@ -116,6 +116,7 @@ describe("AddressMapper", () => {
       softStory: "data",
       tsunami: null,
       liquefaction: "data",
+      landslide: "data",
     };
 
     mockSetSearchParams({
